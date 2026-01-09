@@ -34,19 +34,27 @@ const PhieuPhatThuocTable: React.FC<Props> = ({ title, data }) => (
           </tr>
         </thead>
         <tbody className="text-center">
-          {data.map((item) => (
-            <tr key={item.stt}>
-              <td className="text-center">{item.stt}</td>
-              <td>{item.tenThuoc}</td>
-              <td>{item.hamLuong}</td>
-              <td className="text-center">{item.donViTinh}</td>
-              <td>{item.lo}</td>
-              <td>{formatDateVN(item.hanDung)}</td>
-              <td className="text-end">{item.soLuong}</td>
-              <td className="text-center">{item.duongDung}</td>
-              <td>{item.cachDung}</td>
+          {data.length === 0 ? (
+            <tr>
+              <td colSpan={9} className="text-center text-muted">
+                Chưa có thuốc trong y lệnh
+              </td>
             </tr>
-          ))}
+          ) : (
+            data.map((item, index) => (
+              <tr key={index}>
+                <td className="text-center">{index + 1}</td>
+                <td>{item.tenThuoc}</td>
+                <td>{item.hamLuong}</td>
+                <td className="text-center">{item.donViTinh}</td>
+                <td>{item.lo}</td>
+                <td>{formatDateVN(item.hanDung)}</td>
+                <td className="text-end">{item.soLuong}</td>
+                <td className="text-center">{item.duongDung}</td>
+                <td>{item.cachDung}</td>
+              </tr>
+            ))
+          )}
         </tbody>
       </Table>
     </div>

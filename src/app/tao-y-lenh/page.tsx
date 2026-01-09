@@ -57,6 +57,8 @@ const YLenhCreateForm = () => {
       localStorage.getItem("phieuPhatThuocList") || "[]"
     );
 
+    // 1. Xử lý thêm y lệnh mới vào localStorage và lưu vào trong phieuPhatThuocList
+
     localStorage.setItem(
       "phieuPhatThuocList",
       JSON.stringify([...oldData, newPhieu])

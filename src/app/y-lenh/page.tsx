@@ -26,9 +26,8 @@ import {
   CheckCircle,
   XCircle,
   Calendar,
-  PersonFill,
 } from "react-bootstrap-icons";
-import phieuData from "../data/phieu-phat-thuoc.json";
+//import phieuData from "../data/phieu-phat-thuoc.json";
 import PhieuPhatThuocTable from "../components/PhieuPhatThuocTable";
 
 import { PhieuPhatThuoc, ThuocItem } from "../types/medication";
@@ -55,21 +54,14 @@ const YLenhPage: React.FC = (props: Props) => {
   const [selectedDoctor, setSelectedDoctor] = useState(
     "BSCKII. Nguyễn Thị Thu"
   );
-  const [phieu, setPhieu] = useState<PhieuPhatThuoc | null>(null);
-  const [medications, setMedications] = useState<ThuocItem[]>([]);
+  const [phieuList, setPhieuList] = useState<PhieuPhatThuoc[]>([]);
 
   useEffect(() => {
-    const data = JSON.parse(localStorage.getItem("phieuPhatThuocList") || "[]");
-    if (data.length > 0) {
-      setPhieu(data[data.length - 1]);
-      setMedications(data[data.length - 1].dsThuoc);
-    }
-  }, []);
-
-  useEffect(() => {
-    const data = phieuData.phieuPhatThuoc as PhieuPhatThuoc;
-    setPhieu(data);
-    setMedications(data.dsThuoc);
+    // 2. Lấy phieuPhatThuocList từ localStorage.getItem và lưu trong rawData
+    const rawData = JSON.parse(
+      localStorage.getItem("phieuPhatThuocList") || "[]"
+    );
+    setPhieuList(rawData);
   }, []);
 
   const [thuoc, setThuoc] = useState<MedicationItem[]>([
@@ -102,6 +94,16 @@ const YLenhPage: React.FC = (props: Props) => {
       instruction: "Uống ngày 2 lần, lần 1 Viên",
     },
   ]);
+
+  // Lọc doctor
+  const groupedByDoctor = phieuList.reduce((acc: any, phieu) => {
+    const key = phieu.bacSi?.hoTen || "Không rõ bác sĩ";
+
+    if (!acc[key]) acc[key] = [];
+
+    acc[key].push(phieu);
+    return acc;
+  }, {});
 
   const [detailMedications] = useState([
     {
@@ -647,10 +649,32 @@ const YLenhPage: React.FC = (props: Props) => {
                       </div>
                     </div>
 
-                    <PhieuPhatThuocTable
-                      title="Phiếu phát thuốc – Thực hiện y lệnh"
-                      data={medications}
-                    />
+                    {Object.entries(groupedByDoctor).map(
+                      ([doctorName, phieuGroup]: any, groupIndex) => {
+                        // Gom toàn bộ thuốc của các y lệnh của bác sĩ này
+                        const allThuoc: ThuocItem[] = phieuGroup.flatMap(
+                          (phieu: any) =>
+                            phieu.dsThuoc.map((item: any) => ({
+                              tenThuoc: item.drugName,
+                              hamLuong: item.concentration,
+                              donViTinh: item.unit,
+                              lo: item.lot,
+                              hanDung: item.expiry,
+                              soLuong: item.quantity,
+                              duongDung: item.route,
+                              cachDung: item.instruction,
+                            }))
+                        );
+
+                        return (
+                          <PhieuPhatThuocTable
+                            key={groupIndex}
+                            // title={`Phiếu phát thuốc – BS. ${doctorName}`}
+                            data={allThuoc}
+                          />
+                        );
+                      }
+                    )}
                   </Tab.Pane>
 
                   <Tab.Pane eventKey="treatment">
