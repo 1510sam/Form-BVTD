@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
+import { useRouter } from "next/navigation";
+
 import {
   Container,
   Row,
@@ -26,6 +28,7 @@ interface YLenhItem {
 }
 
 const YLenhCreateForm = () => {
+  const router = useRouter();
   const [selectedDate, setSelectedDate] = useState("06/01/2026");
   const [items, setItems] = useState<YLenhItem[]>([
     {
@@ -41,6 +44,30 @@ const YLenhCreateForm = () => {
     },
   ]);
 
+  const handleSave = () => {
+    const newPhieu = {
+      id: Date.now(),
+      ngay: selectedDate,
+      bacSi: "BSCKII. Nguyễn Thị Thu",
+      khoa: "Nội tổng hợp",
+      dsThuoc: items,
+    };
+
+    const oldData = JSON.parse(
+      localStorage.getItem("phieuPhatThuocList") || "[]"
+    );
+
+    localStorage.setItem(
+      "phieuPhatThuocList",
+      JSON.stringify([...oldData, newPhieu])
+    );
+
+    alert("Lưu phiếu phát thuốc thành công");
+
+    router.push("/y-lenh");
+  };
+
+  // Xử lý tác vụ thêm hàng mới trog table
   const addRow = () => {
     setItems([
       ...items,
@@ -155,7 +182,18 @@ const YLenhCreateForm = () => {
                   </td>
 
                   <td>
-                    <Form.Select size="sm" value={item.unit}>
+                    <Form.Select
+                      size="sm"
+                      value={item.unit}
+                      onChange={(e) => {
+                        const value = e.target.value;
+                        setItems((prev) =>
+                          prev.map((i) =>
+                            i.id === item.id ? { ...i, unit: value } : i
+                          )
+                        );
+                      }}
+                    >
                       <option>Viên</option>
                       <option>Ống</option>
                     </Form.Select>
@@ -233,7 +271,7 @@ const YLenhCreateForm = () => {
         </Card.Body>
 
         <Card.Footer className="text-end">
-          <Button variant="primary">
+          <Button variant="primary" onClick={handleSave}>
             <Save className="me-1" /> Lưu phiếu phát thuốc
           </Button>
         </Card.Footer>

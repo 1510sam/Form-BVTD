@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Container,
   Row,
@@ -28,6 +28,10 @@ import {
   Calendar,
   PersonFill,
 } from "react-bootstrap-icons";
+import phieuData from "../data/phieu-phat-thuoc.json";
+import PhieuPhatThuocTable from "../components/PhieuPhatThuocTable";
+
+import { PhieuPhatThuoc, ThuocItem } from "../types/medication";
 
 interface MedicationItem {
   id: number;
@@ -43,7 +47,6 @@ interface MedicationItem {
   route: string;
   instruction: string;
 }
-
 type Props = {};
 
 const YLenhPage: React.FC = (props: Props) => {
@@ -52,7 +55,24 @@ const YLenhPage: React.FC = (props: Props) => {
   const [selectedDoctor, setSelectedDoctor] = useState(
     "BSCKII. Nguyễn Thị Thu"
   );
-  const [medications, setMedications] = useState<MedicationItem[]>([
+  const [phieu, setPhieu] = useState<PhieuPhatThuoc | null>(null);
+  const [medications, setMedications] = useState<ThuocItem[]>([]);
+
+  useEffect(() => {
+    const data = JSON.parse(localStorage.getItem("phieuPhatThuocList") || "[]");
+    if (data.length > 0) {
+      setPhieu(data[data.length - 1]);
+      setMedications(data[data.length - 1].dsThuoc);
+    }
+  }, []);
+
+  useEffect(() => {
+    const data = phieuData.phieuPhatThuoc as PhieuPhatThuoc;
+    setPhieu(data);
+    setMedications(data.dsThuoc);
+  }, []);
+
+  const [thuoc, setThuoc] = useState<MedicationItem[]>([
     {
       id: 1,
       stt: 1,
@@ -459,7 +479,7 @@ const YLenhPage: React.FC = (props: Props) => {
                                   </tr>
                                 </thead>
                                 <tbody>
-                                  {medications.map((med, index) => (
+                                  {thuoc.map((med, index) => (
                                     <React.Fragment key={med.id}>
                                       <tr
                                         className={
@@ -616,10 +636,21 @@ const YLenhPage: React.FC = (props: Props) => {
                   </Tab.Pane>
 
                   <Tab.Pane eventKey="history">
-                    <div className="text-center text-muted py-5">
-                      <FileEarmarkText size={48} className="mb-3 opacity-50" />
-                      <p>Chưa có dữ liệu thực hiện y lệnh</p>
+                    <div className="mb-3 patient-info-box">
+                      <div>
+                        <span className="info-label">Ngày:</span>
+                        <span className="info-value">{selectedDate}</span>
+                      </div>
+                      <div>
+                        <span className="info-label">Bác sĩ:</span>
+                        <span className="info-value">{selectedDoctor}</span>
+                      </div>
                     </div>
+
+                    <PhieuPhatThuocTable
+                      title="Phiếu phát thuốc – Thực hiện y lệnh"
+                      data={medications}
+                    />
                   </Tab.Pane>
 
                   <Tab.Pane eventKey="treatment">

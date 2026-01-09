@@ -1,0 +1,56 @@
+{
+  "phieuPhatThuoc": {
+    "ngay": "2026-01-09",
+    "bacSi": {
+      "hocHamHocVi": "BSCKII",
+      "hoTen": "Nguyễn Thị Thu"
+    },
+    "khoa": "Nội tổng hợp",
+    "dsThuoc": [
+      {
+        "stt": 1,
+        "tenThuoc": "Paracetamol",
+        "hamLuong": "500mg",
+        "donViTinh": "Viên",
+        "lo": "Lô SX PCT0126",
+        "hanDung": "2027-12-31",
+        "soLuong": 10,
+        "duongDung": "Uống",
+        "cachDung": "Uống ngày 2 lần, mỗi lần 1 viên"
+      },
+      {
+        "stt": 2,
+        "tenThuoc": "Amoxicillin",
+        "hamLuong": "500mg",
+        "donViTinh": "Viên",
+        "lo": "Lô SX AMX0226",
+        "hanDung": "2028-06-30",
+        "soLuong": 21,
+        "duongDung": "Uống",
+        "cachDung": "Uống ngày 3 lần, mỗi lần 1 viên"
+      },
+      {
+        "stt": 3,
+        "tenThuoc": "Omeprazole",
+        "hamLuong": "20mg",
+        "donViTinh": "Viên",
+        "lo": "Lô SX OMP1125",
+        "hanDung": "2027-11-30",
+        "soLuong": 14,
+        "duongDung": "Uống",
+        "cachDung": "Uống trước ăn sáng 30 phút"
+      },
+      {
+        "stt": 4,
+        "tenThuoc": "Vitamin C",
+        "hamLuong": "500mg",
+        "donViTinh": "Viên",
+        "lo": "Lô SX VTC0825",
+        "hanDung": "2027-08-15",
+        "soLuong": 20,
+        "duongDung": "Uống",
+        "cachDung": "Uống ngày 2 lần sau ăn"
+      }
+    ]
+  }
+}
